@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сукиасян Мариета – Средняя зарплата</title>
+    <style>
+        body { font-family: Arial; max-width: 500px; margin: 20px auto; }
+        .month-input { margin: 5px 0; display: flex; justify-content: space-between; }
+        button { margin-top: 15px; padding: 8px 16px; }
+        .result { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h3>Расчёт средней зарплаты за первое полугодие</h3>
+    <form id="salaryForm">
+        <div class="month-input">
+            <label>Январь:</label>
+            <input type="number" id="jan" value="25000" step="100">
+        </div>
+        <div class="month-input">
+            <label>Февраль:</label>
+            <input type="number" id="feb" value="27000" step="100">
+        </div>
+        <div class="month-input">
+            <label>Март:</label>
+            <input type="number" id="mar" value="30000" step="100">
+        </div>
+        <div class="month-input">
+            <label>Апрель:</label>
+            <input type="number" id="apr" value="28000" step="100">
+        </div>
+        <div class="month-input">
+            <label>Май:</label>
+            <input type="number" id="may" value="31000" step="100">
+        </div>
+        <div class="month-input">
+            <label>Июнь:</label>
+            <input type="number" id="jun" value="32000" step="100">
+        </div>
+        <button type="button" id="calcBtn">Вычислить</button>
+    </form>
+    <div class="result">
+        <label>Средняя зарплата:</label>
+        <input type="text" id="avgResult" readonly style="font-weight:bold;">
+    </div>
+
+    <script>
+        const calcBtn = document.getElementById('calcBtn');
+        const avgInput = document.getElementById('avgResult');
+
+        function computeAverage() {
+            const jan = parseFloat(document.getElementById('jan').value) || 0;
+            const feb = parseFloat(document.getElementById('feb').value) || 0;
+            const mar = parseFloat(document.getElementById('mar').value) || 0;
+            const apr = parseFloat(document.getElementById('apr').value) || 0;
+            const may = parseFloat(document.getElementById('may').value) || 0;
+            const jun = parseFloat(document.getElementById('jun').value) || 0;
+            const sum = jan + feb + mar + apr + may + jun;
+            const avg = sum / 6;
+            avgInput.value = avg.toFixed(2);
+        }
+
+        calcBtn.addEventListener('click', computeAverage);
+        
+        computeAverage();
+    </script>
+</body>
+</html>

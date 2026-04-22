@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задание 3 – Координаты клика</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .coord { margin-top: 20px; font-size: 1.2em; background: #f0f0f0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h3>Кликните в любом месте страницы</h3>
+    <div class="coord" id="coordDisplay">Координаты появятся здесь</div>
+
+    <script>
+        const coordDiv = document.getElementById('coordDisplay');
+        document.addEventListener('click', (event) => {
+            const x = event.clientX;
+            const y = event.clientY;
+            coordDiv.textContent = `Координаты клика: X = ${x}, Y = ${y}`;
+        });
+    </script>
+</body>
+</html>
